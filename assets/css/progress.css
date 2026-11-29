@@ -1,0 +1,280 @@
+/* Halaman Check Progress. Memakai variabel dari global.css (--wine, --paper, dst). */
+
+[hidden] { display: none !important }
+
+/* ---------- Tampilan masuk (mengikuti mockup) ---------- */
+.pg-login { padding: 56px 0 72px; border-bottom: 1px solid var(--line) }
+.pg-title {
+    text-align: center;
+    margin: .3em auto .45em;
+    max-width: 22ch;
+    text-wrap: balance;
+    font-weight: 500
+}
+.pg-form {
+    background: var(--paper);
+    padding: 14px 0 26px;
+    margin-bottom: 20px
+}
+.pg-field { position: relative; padding-top: 14px }
+.pg-field + .pg-field { margin-top: 4px }
+.pg-field label {
+    position: absolute;
+    top: 4px;
+    left: 18px;
+    z-index: 1;
+    padding: 0 6px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.2
+}
+.pg-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+    padding: 0 18px;
+    background: #fff;
+    border: 1.5px solid var(--wine);
+    border-radius: 8px;
+    transition: box-shadow .15s
+}
+.pg-control:focus-within { box-shadow: 0 0 0 3px rgba(215, 194, 160, .75) }
+.pg-field.is-invalid .pg-control { border-color: #8b2430 }
+.pg-control input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem
+}
+.pg-control input::placeholder { color: var(--muted); opacity: 1 }
+.pg-control input:focus-visible { outline: 0 }
+.pg-field[data-field="id"] input { letter-spacing: .06em; text-transform: uppercase }
+.pg-field[data-field="id"] input::placeholder { letter-spacing: 0; text-transform: none }
+
+.pg-ico, .pg-hint-ico {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+.pg-ico { width: 22px; height: 22px; color: var(--muted) }
+
+.pg-hint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 10px 0 0 4px;
+    font-size: .84rem;
+    color: var(--muted)
+}
+.pg-hint-ico { width: 22px; height: 22px; color: #b9a98e }
+.pg-hint .tick, .pg-hint .bang { display: none }
+.pg-hint[data-state="valid"] .pg-hint-ico,
+.pg-hint[data-state="verified"] .pg-hint-ico { color: #b8892f }
+.pg-hint[data-state="valid"] .tick,
+.pg-hint[data-state="verified"] .tick { display: block }
+.pg-hint[data-state="invalid"] { color: #8b2430 }
+.pg-hint[data-state="invalid"] .pg-hint-ico { color: #8b2430 }
+.pg-hint[data-state="invalid"] .bang { display: block }
+
+.pg-status {
+    margin: 18px 4px 0;
+    padding: 12px 16px;
+    background: #f7e9ea;
+    border-left: 3px solid #8b2430;
+    color: #5f1a22;
+    font-size: .87rem
+}
+.pg-status.is-info { background: #f0e8e2; border-left-color: var(--wine); color: var(--ink) }
+
+.pg-form .btn { margin: 22px 0 0 4px; min-width: 158px }
+.pg-form .pg-deep, .pg-dash .pg-deep { background: var(--wine-deep); border-color: var(--wine-deep) }
+.pg-form .pg-deep:hover { background: #3f212a; border-color: #3f212a }
+.pg-form .btn[aria-busy="true"] { cursor: progress }
+.pg-note { margin: 0 0 14px }
+
+/* ---------- Memuat ---------- */
+.pg-loading { padding: 120px 0; text-align: center; border-bottom: 1px solid var(--line) }
+.pg-loading-text { margin: 0; color: var(--muted) }
+
+/* ---------- Dashboard ---------- */
+.pg-dash { padding: 52px 0 64px; border-bottom: 1px solid var(--line) }
+.pg-dash-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px
+}
+.pg-dash-title { font-size: clamp(2.8rem, 6.4vw, 5.6rem); margin: .12em 0 .2em }
+.pg-dash-title:focus { outline: 0 }
+.pg-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: .92rem
+}
+.pg-meta strong { color: var(--ink); font-weight: 600 }
+.pg-logout { min-height: 44px; padding: 8px 18px; flex: none }
+
+.pg-banner {
+    margin: 22px 0 0;
+    padding: 13px 17px;
+    background: #f7efe0;
+    border-left: 3px solid #b8892f;
+    font-size: .85rem
+}
+
+/* Bilah progress per kategori: lebar segmen = bobot, isi = persen selesai */
+.pg-overall {
+    display: grid;
+    grid-template-columns: minmax(180px, 280px) 1fr;
+    gap: 44px;
+    align-items: end;
+    margin-top: 40px;
+    padding: 34px 0 30px;
+    border-top: 1px solid var(--line)
+}
+.pg-big { font: 500 clamp(4.4rem, 9vw, 7.2rem)/.86 var(--serif); letter-spacing: -.04em; color: var(--wine) }
+.pg-big small { font-size: .42em; letter-spacing: 0; margin-left: .06em }
+.pg-big-label { margin: 12px 0 0; color: var(--muted); font-size: .9rem }
+
+.pg-bar { display: flex; gap: 5px }
+.pg-seg { flex: 1 1 0; min-width: 28px; text-decoration: none; color: inherit; display: block; padding-bottom: 2px }
+.pg-seg-track { display: block; height: 20px; background: var(--line); border-radius: 2px; overflow: hidden }
+.pg-seg-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--wine);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0))
+}
+.pg-bar.is-animating .pg-seg-fill { transition: transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms) }
+.pg-bar.is-start .pg-seg-fill { transform: scaleX(0) }
+.pg-seg-name, .pg-seg-pct { display: block; font-size: .74rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.pg-seg-name { margin-top: 9px; color: var(--ink); font-weight: 600 }
+.pg-seg-pct { color: var(--muted) }
+.pg-seg:hover .pg-seg-track { outline: 1px solid var(--wine); outline-offset: 2px }
+
+.pg-refresh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 0 0 22px
+}
+.pg-refresh .small { margin: 0 }
+.pg-refresh-btn { min-height: 40px; padding: 6px 14px; font-size: .78rem }
+
+/* Kategori */
+.pg-cat { border-top: 1px solid var(--line) }
+.pg-cat summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 6px 24px;
+    padding: 22px 0 18px;
+    cursor: pointer;
+    list-style: none
+}
+.pg-cat summary::-webkit-details-marker { display: none }
+.pg-cat h2 { font-size: 2.1rem; margin: 0; line-height: 1.05 }
+.pg-cat-sum { color: var(--muted); font-size: .85rem; white-space: nowrap }
+.pg-cat-sum strong { color: var(--wine); font-size: 1rem }
+.pg-cat summary::after {
+    content: "";
+    grid-column: 1 / -1;
+    height: 3px;
+    background: linear-gradient(to right, var(--wine) var(--pct, 0%), var(--line) var(--pct, 0%));
+    border-radius: 2px;
+    margin-top: 6px
+}
+.pg-cat summary:focus-visible { outline: 3px solid #9a6872; outline-offset: 2px }
+.pg-cat[open] .pg-cat-toggle::before { content: "Sembunyikan" }
+.pg-cat:not([open]) .pg-cat-toggle::before { content: "Tampilkan" }
+.pg-cat-toggle { margin-left: 14px; font-size: .75rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px }
+
+.pg-tasks { list-style: none; margin: 0; padding: 0 0 18px }
+.pg-task {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    gap: 4px 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line)
+}
+.pg-task:first-child { border-top: 0 }
+.pg-task-ico { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.pg-task[data-status="Belum dimulai"] .pg-task-ico { color: #b5aaa0 }
+.pg-task[data-status="Dalam proses"] .pg-task-ico { color: #b8892f }
+.pg-task[data-status="Selesai"] .pg-task-ico { color: var(--wine) }
+.pg-task-name { margin: 0; font-weight: 600 }
+.pg-task-desc { margin: 2px 0 0; color: var(--muted); font-size: .86rem }
+.pg-task-note {
+    margin: 9px 0 0;
+    padding: 8px 12px;
+    background: var(--paper);
+    border-left: 2px solid var(--champagne);
+    font-size: .85rem
+}
+.pg-task-note b { font-weight: 600; color: var(--wine) }
+.pg-task-time { margin: 7px 0 0; font-size: .74rem; color: var(--muted) }
+.pg-task-state { text-align: right; min-width: 108px }
+.pg-chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: .74rem;
+    font-weight: 600;
+    white-space: nowrap
+}
+.pg-chip[data-s="Belum dimulai"] { border: 1px solid var(--line); color: var(--muted) }
+.pg-chip[data-s="Dalam proses"] { background: #f1e7d3; color: #6d4c12 }
+.pg-chip[data-s="Selesai"] { background: var(--sage); color: #35462f }
+.pg-task-pct { display: block; margin-top: 6px; font-size: .78rem; color: var(--muted) }
+.pg-task-meter { display: block; height: 4px; margin-top: 4px; background: var(--line); border-radius: 2px; overflow: hidden }
+.pg-task-meter i { display: block; height: 100%; background: #b8892f }
+
+.pg-empty { padding: 40px 0 8px; color: var(--muted); max-width: 52ch }
+.pg-foot { max-width: 70ch; margin: 30px 0 0 }
+
+/* ---------- Pilihan terkait ---------- */
+.pg-related { padding: 56px 0 90px }
+.pg-related-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0 }
+.pg-arrow { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: .98rem }
+.pg-arrow svg { width: 17px; height: 17px; fill: none; stroke: var(--wine); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; border-bottom: 1px solid var(--wine); padding-bottom: 1px }
+.pg-arrow:hover { color: var(--wine) }
+
+@media (max-width: 880px) {
+    .pg-overall { grid-template-columns: 1fr; gap: 26px }
+    .pg-dash-head { flex-direction: column }
+}
+
+@media (max-width: 580px) {
+    .pg-login { padding: 38px 0 56px }
+    .pg-title { font-size: 3rem }
+    .pg-field label { left: 12px }
+    .pg-control { padding: 0 14px }
+    .pg-form .btn, .pg-login > .wrap > .btn { width: 100%; margin-left: 0 }
+    .pg-dash { padding-top: 38px }
+    .pg-bar { gap: 3px }
+    .pg-seg-name, .pg-seg-pct { display: none }
+    .pg-seg-track { height: 16px }
+    .pg-cat h2 { font-size: 1.7rem }
+    .pg-cat summary { grid-template-columns: 1fr }
+    .pg-cat-sum { white-space: normal }
+    .pg-task { grid-template-columns: 26px 1fr }
+    .pg-task-state { grid-column: 2; text-align: left; margin-top: 6px }
+    .pg-meta { flex-direction: column; gap: 2px }
+}
